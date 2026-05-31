@@ -1,0 +1,24 @@
+[study]
+name = "ALTPrint"
+workflow = "processed-data-mvp"
+primary_cancer_type = "sarcoma"
+sample_groups = ["alt_like", "telomerase_like", "unclear"]
+
+[paths]
+raw_data = "data/raw"
+external_data = "data/external"
+interim_data = "data/interim"
+processed_data = "data/processed"
+figures = "reports/figures"
+tables = "reports/tables"
+
+[features]
+mutation_genes = ["ATRX", "DAXX", "TERT", "H3F3A", "TP53", "RB1"]
+telomere = [
+    "telomere_content",
+    "tumor_normal_telomere_ratio",
+    "singleton_tvr_counts",
+    "telomere_insertions",
+    "telomere_breakpoints",
+]
+

@@ -1,0 +1,452 @@
+# Project Title
+
+**Bioinformatic Characterization of Alternative Lengthening of Telomeres Using Telomere Sequence Features and Multi-Omics Data**
+
+## 1. Project Description
+
+Alternative Lengthening of Telomeres, or ALT, is a telomerase-independent telomere maintenance mechanism used by a subset of cancers to maintain replicative potential. Unlike telomerase-positive tumors, which often reactivate TERT, ALT-positive tumors maintain telomeres through recombination-based DNA repair processes. ALT is especially relevant in sarcomas, gliomas, pancreatic neuroendocrine tumors, neuroblastoma, and some other tumor types.
+
+ALT-positive tumors often show several molecular hallmarks: long and highly heterogeneous telomere lengths, ALT-associated PML bodies, C-circles, telomeric DNA damage, telomere variant repeat enrichment, singleton telomere variant repeats, ATRX or DAXX loss, elevated recombination activity, telomere insertions into non-telomeric genomic regions, and altered DNA damage response pathways.
+
+This project aims to computationally identify and characterize ALT-like tumors using publicly available cancer genomic and multi-omics datasets. The central idea is to combine telomere sequence features, mutation status, gene expression, methylation, proteomics, and clinical information to distinguish ALT-like tumors from telomerase-positive tumors and to understand the biological pathways associated with ALT.
+
+## 2. Main Research Question
+
+**Can telomere sequence features and multi-omics profiles be used to identify ALT-like tumors and distinguish them from telomerase-dependent tumors?**
+
+## 3. Secondary Research Questions
+
+1. Are ATRX/DAXX-altered tumors enriched for ALT-associated telomere features?
+2. Do singleton telomere variant repeats improve ALT prediction beyond ATRX/DAXX mutation status alone?
+3. Are ALT-like tumors associated with specific DNA repair, recombination, chromatin-remodeling, or cell-cycle pathways?
+4. Can ALT-like tumors be separated from TERT-active tumors using RNA-seq, methylation, proteomics, or mutation data?
+5. Are ALT-like features associated with clinical outcomes such as survival, tumor stage, or therapy response?
+
+## 4. Hypothesis
+
+ALT-like tumors will show a distinct molecular profile compared with telomerase-positive tumors. This profile is expected to include:
+
+* increased telomere content or telomere length heterogeneity;
+* ATRX, DAXX, or related chromatin-remodeling alterations;
+* enrichment or depletion of specific singleton telomere variant repeats;
+* increased telomere insertions and structural instability;
+* altered expression of DNA repair, homologous recombination, replication stress, and chromatin-regulation genes;
+* possible differences in survival, tumor aggressiveness, or therapy vulnerability.
+
+## 5. Biological Background
+
+Telomeres are repetitive DNA-protein structures at chromosome ends. Their main function is to protect chromosome ends from being recognized as DNA breaks. In normal somatic cells, telomeres shorten with each cell division. When telomeres become critically short, cells usually enter senescence or apoptosis.
+
+Cancer cells must overcome this limitation by activating a telomere maintenance mechanism. Most cancers reactivate telomerase, commonly through TERT activation. A smaller but biologically important fraction uses ALT, which relies on recombination-based telomere elongation rather than telomerase.
+
+ALT is important because it is connected to genome instability, DNA repair, chromatin disruption, and treatment resistance. It may also represent a therapeutic vulnerability, since ALT-positive tumors depend on DNA repair and replication stress pathways that are different from telomerase-positive tumors.
+
+## 6. Key ALT Markers to Study
+
+### Genomic markers
+
+* ATRX mutation or loss
+* DAXX mutation or loss
+* H3F3A alterations in some gliomas
+* TP53 and RB pathway disruption
+* structural variation and chromothripsis
+* telomere insertions into non-telomeric DNA
+
+### Telomere sequence markers
+
+* increased telomere content
+* highly variable telomere length
+* telomere variant repeats, especially NNNGGG-type repeats
+* singleton TVRs such as TGAGGG, TCAGGG, TTGGGG, TTCGGG, and TTTGGG
+* abnormal telomeric read composition
+
+### Transcriptomic markers
+
+* low or absent TERT expression in some ALT-like tumors
+* altered DNA repair gene expression
+* homologous recombination pathway activation
+* replication stress signatures
+* TERRA-related transcription signals, where measurable
+
+### Proteomic markers
+
+* altered ATRX/DAXX protein abundance
+* DNA damage response proteins
+* recombination and replication stress proteins
+* chromatin-remodeling proteins
+
+### Experimental markers, if validation data exists
+
+* C-circle positivity
+* ALT-associated PML bodies
+* TRF/Southern blot telomere length heterogeneity
+* telomerase activity negativity or low telomerase activity
+
+## 7. Datasets
+
+### Primary datasets
+
+1. **PCAWG / ICGC / TCGA WGS data**
+   Useful for telomere content, telomere insertions, structural variants, and TVR/singleton analysis.
+
+2. **TCGA RNA-seq and clinical data**
+   Useful for gene expression, survival analysis, pathway analysis, and TERT/ALT pathway comparisons.
+
+3. **TCGA mutation and copy-number data**
+   Useful for identifying ATRX, DAXX, TERT promoter alterations, TP53/RB alterations, and broader genomic instability.
+
+4. **CPTAC proteomics data**
+   Useful for protein-level validation of DNA repair, chromatin, and replication-stress pathway changes.
+
+5. **Cancer cell-line datasets such as DepMap, CCLE, GDSC, or Cell Model Passport**
+   Useful if ALT status, C-circle status, telomerase activity, drug sensitivity, CRISPR dependency, or proteomic data are available.
+
+## 8. Recommended Cancer Types
+
+The first version of the project should focus on one or two ALT-relevant cancer types rather than all cancers.
+
+Good choices:
+
+1. **Sarcoma**
+   Strong ALT relevance; useful for telomere insertions and TVR analysis.
+
+2. **Glioma / astrocytoma**
+   Strong connection to ATRX loss and ALT biology.
+
+3. **Neuroblastoma**
+   Good existing literature on telomere maintenance subtypes.
+
+4. **Pancreatic neuroendocrine tumors**
+   Known ALT relevance and ATRX/DAXX association.
+
+5. **Osteosarcoma or leiomyosarcoma**
+   Often ALT-enriched and biologically suitable for studying recombination-based telomere maintenance.
+
+For a realistic student project, starting with **sarcoma or glioma** is recommended.
+
+## 9. Methodology
+
+### Phase 1: Literature Review
+
+Summarize known ALT biology, including:
+
+* telomere maintenance mechanisms;
+* telomerase versus ALT;
+* ATRX/DAXX and chromatin regulation;
+* C-circles and APBs;
+* telomere variant repeats;
+* singleton TVRs;
+* ALT in cancer subtypes;
+* existing computational ALT classifiers.
+
+### Phase 2: Data Collection
+
+Download or access:
+
+* mutation data;
+* copy-number data;
+* RNA-seq expression data;
+* clinical data;
+* telomere length/telomere content estimates, if available;
+* WGS/WES BAM or CRAM files, if telomere features will be calculated directly;
+* proteomics data, if multi-omics analysis is included.
+
+### Phase 3: Sample Classification
+
+Classify samples into preliminary groups:
+
+1. **TERT-active / telomerase-like**
+   Samples with TERT promoter mutation, TERT amplification, structural activation of TERT, or high TERT expression.
+
+2. **ALT-like**
+   Samples with ATRX/DAXX loss or truncating mutation, high telomere content, singleton TVR enrichment, telomere insertions, C-circle positivity if available, or low telomerase activity if available.
+
+3. **Unclear / mixed TMM**
+   Samples without clear telomerase or ALT markers.
+
+### Phase 4: Telomere Feature Extraction
+
+Use computational telomere tools such as TelomereHunter, TelSeq, Telomerecat, or similar methods depending on data type.
+
+Features to extract:
+
+* telomere content;
+* tumor/control telomere content ratio;
+* canonical telomere repeat abundance;
+* telomere variant repeat abundance;
+* singleton TVR counts;
+* telomere insertions;
+* telomere-associated structural breakpoints.
+
+Singleton TVR counts should be normalized carefully, because tumors with more total telomeric content will naturally have more telomeric reads.
+
+### Phase 5: Mutation and Structural Alteration Analysis
+
+Analyze:
+
+* ATRX mutation;
+* DAXX mutation;
+* TERT promoter mutation;
+* TERT amplification;
+* H3F3A mutation;
+* TP53 mutation;
+* RB1 mutation;
+* copy-number instability;
+* structural variant burden;
+* chromothripsis or breakage-fusion-bridge signatures, if available.
+
+### Phase 6: Transcriptomic Analysis
+
+Compare ALT-like and telomerase-like samples using RNA-seq.
+
+Analyses:
+
+* differential gene expression;
+* pathway enrichment;
+* gene set enrichment analysis;
+* DNA repair pathway scoring;
+* homologous recombination pathway scoring;
+* cell-cycle pathway scoring;
+* replication-stress pathway scoring;
+* chromatin-remodeling pathway analysis.
+
+Important gene/pathway groups:
+
+* ATRX/DAXX/H3.3 chromatin pathway;
+* homologous recombination genes;
+* RAD51-related genes;
+* BLM pathway;
+* FANCM-related pathways;
+* DNA damage response;
+* replication fork stability;
+* telomere shelterin complex;
+* TERT/TERC/telomerase pathway.
+
+### Phase 7: Methylation and Proteomics Analysis
+
+If data is available, analyze whether ALT-like tumors show:
+
+* altered methylation near TERT or subtelomeric regions;
+* altered global methylation profiles;
+* reduced ATRX/DAXX protein abundance;
+* increased DNA repair or replication-stress protein abundance;
+* pathway-level proteomic differences.
+
+This step makes the project stronger because ALT is not only a DNA sequence phenomenon; it is also connected to chromatin state, transcription, and DNA repair regulation.
+
+### Phase 8: Machine Learning / Classification
+
+Build a classifier to distinguish ALT-like from telomerase-like tumors.
+
+Possible models:
+
+* logistic regression;
+* random forest;
+* XGBoost;
+* support vector machine;
+* simple interpretable scoring system.
+
+Candidate input features:
+
+* ATRX mutation status;
+* DAXX mutation status;
+* TERT alteration status;
+* TERT expression;
+* telomere content;
+* telomere insertions;
+* breakpoint burden;
+* singleton TVR features;
+* DNA repair pathway score;
+* chromatin-remodeling pathway score;
+* proteomic pathway scores.
+
+Evaluation metrics:
+
+* AUC;
+* accuracy;
+* sensitivity;
+* specificity;
+* precision;
+* recall;
+* cross-validation performance;
+* feature importance.
+
+A simple interpretable model is preferred over a black-box model, because the biological meaning of the features is important.
+
+### Phase 9: Clinical Association
+
+If clinical data is available, test whether ALT-like status is associated with:
+
+* overall survival;
+* progression-free survival;
+* tumor stage;
+* grade;
+* metastasis;
+* therapy response;
+* relapse risk.
+
+Methods:
+
+* Kaplan–Meier survival curves;
+* log-rank test;
+* Cox proportional hazards regression;
+* multivariate models controlling for age, cancer type, stage, and mutation burden.
+
+## 10. Expected Results
+
+Expected findings may include:
+
+* ALT-like tumors have higher telomere content than TERT-active tumors.
+* ATRX/DAXX loss is strongly enriched in ALT-like tumors but does not perfectly define ALT by itself.
+* Specific singleton TVRs improve ALT-like classification.
+* ALT-like tumors show increased structural instability, telomere insertions, and breakpoint burden.
+* ALT-like tumors show enrichment of homologous recombination, DNA damage response, chromatin-remodeling, and replication-stress pathways.
+* Some tumors may show mixed or ambiguous telomere maintenance features, suggesting coexistence or transition between mechanisms.
+
+## 11. Novelty
+
+This project is novel because it does not rely on a single ALT marker. Instead of simply labeling ATRX/DAXX-mutant tumors as ALT-positive, it integrates multiple layers:
+
+* telomere content;
+* telomere variant repeat composition;
+* singleton TVR patterns;
+* mutation status;
+* structural variation;
+* transcriptomics;
+* methylation;
+* proteomics;
+* clinical outcome.
+
+This multi-layer approach may identify ALT-like tumors that would be missed by ATRX/DAXX status alone and may better distinguish true ALT biology from passenger mutations.
+
+## 12. Feasibility
+
+The project is feasible as a computational bioinformatics study. A basic version can be completed using processed TCGA, PCAWG, DepMap, and CPTAC data. A more advanced version would require direct analysis of WGS/WES BAM or CRAM files, which is more computationally demanding.
+
+### Easier version
+
+Use already-processed public data:
+
+* mutation status;
+* RNA-seq;
+* clinical data;
+* published telomere length or TMM annotations;
+* public cell-line ALT status where available.
+
+### Advanced version
+
+Run telomere-specific tools on sequencing files:
+
+* TelomereHunter;
+* TelSeq;
+* Telomerecat;
+* custom TVR/singleton scripts.
+
+The advanced version is more original but requires more storage, computing time, and experience with sequencing files.
+
+## 13. Tools and Skills Required
+
+### Programming
+
+* Python or R
+* Bash/Linux basics
+* Jupyter Notebook or RStudio
+
+### Bioinformatics tools
+
+* TelomereHunter
+* TelSeq or Telomerecat
+* GATK/BCFtools/Samtools, if working with BAM/CRAM files
+* DESeq2 or edgeR for differential expression
+* survival or lifelines for survival analysis
+* clusterProfiler, fgsea, GSEApy, or Enrichr for pathway analysis
+* scikit-learn or caret for classification
+
+### Data sources
+
+* TCGA
+* PCAWG / ICGC
+* GDC portal
+* cBioPortal
+* UCSC Xena
+* CPTAC
+* DepMap / CCLE / Cell Model Passport
+
+## 14. Risks and Limitations
+
+1. **ATRX/DAXX loss is not perfectly equivalent to ALT.**
+   Some ATRX/DAXX-altered tumors may not show functional ALT, and some ALT-positive tumors may lack obvious ATRX/DAXX truncation.
+
+2. **Telomere reads are difficult to analyze.**
+   Telomeric DNA is repetitive, making alignment and chromosome-specific interpretation difficult.
+
+3. **Singleton TVR counts require normalization.**
+   More telomeric DNA naturally creates more telomeric reads, so singleton abundance must be corrected for total telomere content.
+
+4. **Public WGS files may be large or controlled-access.**
+   Full WGS analysis may require permission, storage, and computing resources.
+
+5. **C-circle data is not always available.**
+   C-circle positivity is one of the strongest ALT markers, but many public tumor datasets do not include it.
+
+6. **Cancer-type confounding is important.**
+   ALT-like tumors are enriched in specific cancer types, so analyses should control for tumor type.
+
+## 15. Ethical and Safety Considerations
+
+This project should remain observational and computational. The aim is to detect and understand ALT-like signatures, not to engineer immortal cells or experimentally induce ALT. If future wet-lab validation is considered, it should be performed only in properly approved institutional settings with appropriate biosafety and ethics oversight.
+
+## 16. Timeline
+
+### Month 1: Literature review and dataset selection
+
+* Read core ALT and telomere maintenance papers.
+* Select cancer type or cell-line dataset.
+* Define ALT-like and telomerase-like groups.
+
+### Month 2: Data acquisition and preprocessing
+
+* Download mutation, expression, clinical, and available telomere data.
+* Clean sample metadata.
+* Match samples across omics layers.
+
+### Month 3: Telomere and mutation analysis
+
+* Analyze ATRX/DAXX/TERT alterations.
+* Extract or collect telomere content and TVR features.
+* Compare ALT-like and telomerase-like groups.
+
+### Month 4: Transcriptomic and pathway analysis
+
+* Perform differential expression.
+* Run pathway enrichment.
+* Score DNA repair, recombination, chromatin, and cell-cycle pathways.
+
+### Month 5: Classification and clinical analysis
+
+* Build ALT-like classifier.
+* Test feature importance.
+* Run survival or clinical association analysis.
+
+### Month 6: Interpretation and writing
+
+* Prepare figures.
+* Compare findings with literature.
+* Write final report or manuscript-style project.
+
+## 17. Main Deliverables
+
+1. Cleaned dataset containing ALT-related features.
+2. Classification of samples into ALT-like, telomerase-like, and unclear groups.
+3. Differential expression and pathway enrichment results.
+4. Visualizations of telomere content, TVR patterns, mutation status, and pathway activity.
+5. Predictive model or scoring system for ALT-like status.
+6. Final project report or manuscript draft.
+
+## 18. Suggested Final Project Title
+
+**“Integrative Bioinformatic Analysis of Alternative Lengthening of Telomeres Using Telomere Variant Repeats, Mutation Profiles, and Multi-Omics Data in Cancer.”**
+
+A shorter version:
+
+**“Computational Detection and Multi-Omics Characterization of ALT-like Tumors.”**

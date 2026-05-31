@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local datasets and generated analysis output
+data/**
+!data/**/
+!data/**/.gitkeep
+reports/figures/**
+!reports/figures/.gitkeep
+reports/tables/**
+!reports/tables/.gitkeep
+
